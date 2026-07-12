@@ -1,12 +1,16 @@
 """Structured logging configuration."""
 
 from __future__ import annotations
-
 import logging
 import sys
 
-
 def setup_logging(level: int = logging.INFO) -> None:
+    """
+    Sets up the logging configuration.
+
+    Args:
+        level (int, optional): The logging level. Defaults to logging.INFO.
+    """
     root = logging.getLogger()
     if root.handlers:
         return
@@ -23,4 +27,13 @@ def setup_logging(level: int = logging.INFO) -> None:
 
 
 def get_logger(name: str) -> logging.Logger:
+    """
+    Returns a logger instance.
+
+    Args:
+        name (str): The name of the logger.
+
+    Returns:
+        logging.Logger: The logger instance.
+    """
     return logging.getLogger(name)
