@@ -16,6 +16,18 @@ logger = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """
+    Lifespan context manager for the FastAPI application.
+
+    This function is called when the application starts and stops.
+    It sets up logging and verifies the Neo4j connection.
+
+    Args:
+        _: The FastAPI application instance.
+
+    Yields:
+        None
+    """
     setup_logging()
     try:
         message = neo4j_client.verify_connection()
@@ -27,6 +39,15 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app() -> FastAPI:
+    """
+    Creates a new FastAPI application instance.
+
+    This function creates a new FastAPI application with the specified title, description, and version.
+    It also sets up CORS middleware and includes the health and review routers.
+
+    Returns:
+        A new FastAPI application instance.
+    """
     settings = get_settings()
     app = FastAPI(
         title="CodeGuardian AI",
