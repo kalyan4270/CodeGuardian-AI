@@ -14,7 +14,6 @@ from graph.neo4j_client import neo4j_client
 
 logger = get_logger(__name__)
 
-
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     """
@@ -60,6 +59,5 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(review.router)
     return app
-
 
 app = create_app()
