@@ -1,4 +1,8 @@
-# main.py
+"""Application entry point for CodeGuardian AI.
+
+Builds the FastAPI app, wires up CORS and routers, and manages the
+Neo4j connection lifecycle via the app's lifespan context manager.
+"""
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -16,8 +20,7 @@ logger = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    """
-    Lifespan context manager for the FastAPI application.
+    """Lifespan context manager for the FastAPI application.
 
     This context manager is responsible for setting up and tearing down the application.
     It sets up logging and verifies the Neo4j connection when the application starts,
@@ -34,8 +37,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app() -> FastAPI:
-    """
-    Creates a new FastAPI application instance.
+    """Creates a new FastAPI application instance.
 
     This function creates a new FastAPI application with the specified title, description, and version.
     It also sets up CORS middleware and includes the health and review routers.
@@ -59,5 +61,3 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(review.router)
     return app
-
-app = create_app()
