@@ -21,8 +21,18 @@ If no issues found, explicitly state "No security issues detected."
 Be concise and specific.
 """
 
-
 def security_agent(state: ReviewState) -> ReviewState:
+    """
+    Runs a security agent.
+
+    This function takes a ReviewState object and returns a ReviewState object with the security analysis result.
+
+    Args:
+        state (ReviewState): The ReviewState object.
+
+    Returns:
+        ReviewState: The ReviewState object with the security analysis result.
+    """
     state["security_findings"] = run_review_agent(
         state,
         system_role="You are a security expert reviewing a pull request for vulnerabilities.",

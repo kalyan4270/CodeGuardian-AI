@@ -13,8 +13,18 @@ Provide a structured review covering:
 Be specific and actionable.
 """
 
-
 def code_analysis_agent(state: ReviewState) -> ReviewState:
+    """
+    Runs a code analysis agent.
+
+    This function takes a ReviewState object and returns a ReviewState object with the code analysis result.
+
+    Args:
+        state (ReviewState): The ReviewState object.
+
+    Returns:
+        ReviewState: The ReviewState object with the code analysis result.
+    """
     state["code_analysis"] = run_review_agent(
         state,
         system_role="You are an expert code reviewer analyzing a pull request.",

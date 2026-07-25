@@ -22,8 +22,18 @@ Also mention what's done well.
 Be constructive and specific.
 """
 
-
 def style_agent(state: ReviewState) -> ReviewState:
+    """
+    Runs a style agent.
+
+    This function takes a ReviewState object and returns a ReviewState object with the style analysis result.
+
+    Args:
+        state (ReviewState): The ReviewState object.
+
+    Returns:
+        ReviewState: The ReviewState object with the style analysis result.
+    """
     state["style_issues"] = run_review_agent(
         state,
         system_role="You are a senior software engineer reviewing code style and standards.",
